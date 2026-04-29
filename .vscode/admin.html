@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Admin | Wané Jewels</title>
+    <link rel="stylesheet" href="./admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Wané</h2>
+                <span>Jewels Control</span>
+            </div>
+            <nav class="menu">
+                <p class="menu-label">Main Menu</p>
+                <ul>
+                    <li class="active" onclick="showSection('dashboard')"><a href="#">📊 Dashboard Overview</a></li>
+                    <li onclick="showSection('inventory')"><a href="#">💎 Inventory</a></li>
+                    <li onclick="showSection('orders')"><a href="#">📦 Orders</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-user">
+                
+                <div class="user-info">
+                    <strong>Wané Jewellers Admin</strong>
+                    <span id="current-time">12:00 PM</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="top-bar">
+                <div class="search-box">
+                    <input type="text" id="adminSearch" placeholder="Search anything..." onkeyup="filterTable()">
+                </div>
+                <div class="actions">
+                    <button class="btn-primary-admin" onclick="toggleModal(true)">+ Add New Product</button>
+                </div>
+            </header>
+
+            <div class="stats-row">
+                <div class="card stat-card" onclick="updateRevenue()">
+                    <div class="stat-icon gold">💰</div>
+                    <div class="stat-details">
+                        <span>Total Revenue</span>
+                        <h3 id="revenue-val">$128,430</h3>
+                        <small class="trend up">↑ 8.4% Live</small>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon blue">🛍️</div>
+                    <div class="stat-details">
+                        <span>Orders</span>
+                        <h3 id="order-count">42</h3>
+                        <small>Updated just now</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card table-container">
+                <div class="card-title">
+                    <h2>Inventory Management</h2>
+                    <span class="badge-count" id="product-total">4 Products Shown</span>
+                </div>
+                <table class="modern-table" id="productTable">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>SKU</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-body">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add New Jewelry Piece</h2>
+                <button class="close-btn" onclick="toggleModal(false)">&times;</button>
+            </div>
+            <form id="productForm">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="pName" placeholder="e.g. Celestial Ruby Ring" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" id="pPrice" placeholder="2500" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock SKU</label>
+                        <input type="text" id="pSku" placeholder="WJ-99" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-full">Save to Inventory</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="./admin.js"></script>
+</body>
+</html>

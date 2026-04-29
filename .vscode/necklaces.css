@@ -1,0 +1,455 @@
+/* ==========================================================================
+   1. CORE SETUP & VARIABLES
+   ========================================================================== */
+:root {
+    --primary-gold: #c5a47e;
+    --accent-tan: #c4b199;
+    --dark-text: #2c2420;
+    --light-bg: #fdfbf7;
+    --white: #ffffff;
+    --transition: 0.4s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. NAVIGATION BAR
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--white);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    padding: 12px 35px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 300;
+    transition: var(--transition);
+}
+
+.nav-menu a:hover {
+    color: var(--primary-gold);
+}
+
+.nav-btns .btn-white {
+    background-color: var(--accent-tan);
+    color: var(--white);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav-btns .btn-line {
+    background: transparent;
+    border: 1px solid var(--accent-tan);
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: 50px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   3. HERO SECTION
+   ========================================================================== */
+.necklace-hero {
+    height: 85vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=1600');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-overlay-content .sub-title {
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: var(--primary-gold);
+    margin-bottom: 20px;
+    display: block;
+    text-transform: uppercase;
+}
+
+.hero-overlay-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.hero-overlay-content p {
+    font-size: 18px;
+    max-width: 650px;
+    margin: 0 auto;
+    opacity: 0.9;
+    font-weight: 200;
+}
+
+.scroll-down-line {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--primary-gold), transparent);
+    margin: 45px auto 0;
+}
+
+/* ==========================================================================
+   4. PRODUCT FILTERS
+   ========================================================================== */
+.listing-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 35px 80px;
+    border-bottom: 1px solid #eee;
+    background: var(--light-bg);
+}
+
+.left-filters button {
+    background: none;
+    border: 1px solid #e0e0e0;
+    padding: 10px 25px;
+    border-radius: 25px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--dark-text);
+    transition: 0.3s;
+}
+
+.left-filters button:hover {
+    border-color: var(--primary-gold);
+}
+
+.right-sort select {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    color: #777;
+    outline: none;
+}
+
+/* ==========================================================================
+   5. PRODUCT GRID & CARDS
+   ========================================================================== */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    padding: 80px;
+}
+
+.product-card {
+    transition: var(--transition);
+}
+
+.product-img {
+    position: relative;
+    height: 450px;
+    overflow: hidden;
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover img {
+    transform: scale(1.08);
+}
+
+/* Hover Actions */
+.product-actions {
+    position: absolute;
+    bottom: -70px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    text-align: center;
+    transition: 0.5s ease;
+}
+
+.product-card:hover .product-actions {
+    bottom: 0;
+}
+
+.add-to-cart {
+    background: none;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dark-text);
+}
+
+/* Product Details */
+.product-info {
+    padding: 25px 0;
+    text-align: left;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+}
+
+.product-info .price {
+    color: var(--primary-gold);
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   6. FOOTER SECTION
+   ========================================================================== */
+.main-footer {
+    padding: 100px 80px 40px;
+    border-top: 1px solid #eee;
+    background: #fff;
+}
+
+.newsletter-container {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.newsletter-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.subscribe-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.subscribe-form input {
+    padding: 15px 25px;
+    width: 400px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    outline: none;
+}
+
+.subscribe-form button {
+    padding: 15px 40px;
+    background: var(--primary-gold);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.subscribe-form button:hover {
+    background: #a88a65;
+}
+
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #f5f5f5;
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+/* Footer Styles */
+.main-footer {
+    background-color: #fdfbf7; /* Cream background */
+    padding: 80px 60px 30px;
+    color: #2c2420;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Newsletter styling */
+.newsletter-container {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.newsletter-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.newsletter-container p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.subscribe-form {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+}
+
+.subscribe-form input {
+    width: 350px;
+    padding: 12px 20px;
+    border: 1px solid #dcd0c0;
+    outline: none;
+}
+
+.subscribe-form button {
+    background-color: #c5a47e; /* Tan/Gold button color */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.subscribe-form button:hover {
+    background-color: #705737;
+}
+
+/* Links Grid styling */
+.footer-links-grid {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 60px;
+    border-top: 1px solid #eee;
+    margin-bottom: 60px;
+    
+}
+
+
+.footer-col {
+    flex: 1;
+}
+
+.brand-col {
+    flex: 2; /* Brand column is wider */
+    padding-right: 50px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.brand-col p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.footer-col h4 {
+    font-size: 16px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #c5a47e
+}
+
+/* Bottom Bar styling */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #c2c1c1;
+    padding-top: 30px;
+    font-size: 13px;
+    color: #888;
+    
+}
+
+.bottom-links a {
+    text-decoration: none;
+    color: #888;
+    margin-left: 20px;
+}
+
+.social-icons a {
+    text-decoration: none;
+    font-size: 18px;
+    margin-right: 15px;
+    color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-links-grid {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .subscribe-form input {
+        width: 100%;
+    }
+}
